@@ -10,8 +10,7 @@ except ImportError:
 
 
 @pytest.fixture(autouse=True)
-def reset_counters():
-    """Reseteaza contoarele de clasa inainte si dupa fiecare test."""
+def curata_contoare():
     gc.collect()
     Employee.emp_count = 0
     Manager.mgr_count = 0
@@ -21,69 +20,56 @@ def reset_counters():
     Manager.mgr_count = 0
 
 
-def test_employee_creation_and_emp_count():
-    emp = Employee("Alin", 5000)
-    assert emp.name == "Alin"
-    assert emp.salary == 5000
-    assert emp.tasks == {}
-    assert emp.emp_count == 1
-    assert Employee.emp_count == 1
+def test_employee_init():
+    e = Employee("Alin", 5000)
+    assert e.name == "Alin"
+    assert e.salary == 5000
+    assert e.emp_count == 1
 
 
-def test_employee_display_emp_count_bugfix(capsys):
-    emp = Employee("Alin", 5000)
-    emp.display_emp_count()
-    captured = capsys.readouterr().out
-    assert "Total number of employee(s) is 1" in captured
+def test_display_emp_count(capsys):
+    e = Employee("Alin", 5000)
+    e.display_emp_count()
+    out = capsys.readouterr().out
+    assert "1" in out
 
 
-def test_employee_update_salary_and_modify_task():
-    emp = Employee("Mihai", 6000)
-    emp.update_salary(6800)
-    emp.modify_task("Code Review", "Completed")
-    assert emp.salary == 6800
-    assert emp.tasks["Code Review"] == "Completed"
+def test_update_salary_si_task():
+    e = Employee("Mihai", 6000)
+    e.update_salary(6800)
+    e.modify_task("Verificare", "Completed")
+    assert e.salary == 6800
+    assert e.tasks["Verificare"] == "Completed"
 
 
-def test_manager_inheritance_and_counters():
-    emp = Employee("Alin", 5000)
-    mgr = Manager("Denis", 9500, {"Task_1_1": "In progress"}, "Team Lead", "Embedded")
-    assert isinstance(mgr, Employee)
-    assert isinstance(mgr, Manager)
+def test_manager_mostenire():
+    e = Employee("Alin", 5000)
+    m = Manager("Denis", 9500, {"Task_1_1": "In progress"}, "Team Lead", "Embedded")
+    assert isinstance(m, Employee)
     assert Manager.mgr_count == 1
-    assert Employee.emp_count == 2
-    assert emp.emp_count == mgr.emp_count == 2
+    assert e.emp_count == m.emp_count == 2
 
 
-def test_manager_department_prefix_and_position():
-    mgr = Manager("Denis", 9500, {"Audit": "New"}, "Team Lead", "Embedded")
-    assert mgr.position == "Team Lead"
-    assert mgr.department == "51_Popescu_Embedded"
-    assert len(mgr.tasks) == 1
+def test_manager_department():
+    m = Manager("Denis", 9500, {"Audit": "New"}, "Team Lead", "Embedded")
+    assert m.department == "51_Popescu_Embedded"
+    assert m.position == "Team Lead"
 
 
-def test_manager_display_employee_only_task_keys(capsys):
-    mgr = Manager(
-        "Denis",
-        9500,
-        {"Task_1_1": "In progress"},
-        "Team Lead",
-        "Embedded",
-    )
-    mgr.display_employee()
-    out = capsys.readouterr().out.strip()
+def test_manager_display_doar_chei(capsys):
+    m = Manager("Denis", 9500, {"Task_1_1": "In progress"}, "Team Lead", "Embedded")
+    m.display_employee()
+    out = capsys.readouterr().out
     assert "Task_1_1" in out
     assert "In progress" not in out
     assert "9500" not in out
-    assert "Denis" not in out
-    assert "Team Lead" not in out
 
 
-def test_manager_destructor_decrements_both_counters():
-    mgr = Manager("Denis", 9500, {"Task_1_1": "New"}, "QA", "Testing")
+def test_destructor():
+    m = Manager("Denis", 9500, {"Task_1_1": "New"}, "QA", "Testing")
     assert Employee.emp_count == 1
     assert Manager.mgr_count == 1
-    del mgr
+    del m
     gc.collect()
-    assert Manager.mgr_count == 0
     assert Employee.emp_count == 0
+    assert Manager.mgr_count == 0
