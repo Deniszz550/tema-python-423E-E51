@@ -3,7 +3,7 @@ try:
 except ImportError:
     from problema_1.employee import Employee
 
-# X = 15 (Constantin Denis / Costantin-Denis) -> X % 6 = 3
+# X = 16 (Constantin-Denis, inclusiv cratima) -> X % 6 = 4
 # Y = 7 (Popescu) -> Y//5 = 1 manager, Y//6 = 1 task
 PREFIX_ECHIPA = "51_Popescu"
 
@@ -21,9 +21,9 @@ class Manager(Employee):
             self.department = f"{PREFIX_ECHIPA}_{department}"
         Manager.mgr_count += 1
 
-    # pt X % 6 == 3 afisam doar cheile din dict-ul de taskuri
+    # pt X % 6 == 4 afisam doar pozitia managerului
     def display_employee(self):
-        print("Task keys:", ", ".join(self.tasks.keys()))
+        print("Position:", self.position)
 
     def __del__(self):
         Manager.mgr_count -= 1
@@ -31,7 +31,7 @@ class Manager(Employee):
 
 
 if __name__ == "__main__":
-    X = 15
+    X = 16
     Y = 7
     nr_mgr = Y // 5
     nr_task = Y // 6

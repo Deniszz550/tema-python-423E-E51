@@ -5,8 +5,8 @@ import pandas as pd
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
 
-# X = 15 (X % 6 = 3 -> oranj, verde, marker +), Y = 7
-X = 15
+# X = 16 (X % 6 = 4 -> oranj, albastru, marker punct '.'), Y = 7
+X = 16
 Y = 7
 
 
@@ -43,9 +43,9 @@ def grafic_ultimele_y(df):
     fig = Figure(figsize=(9, 5), dpi=100)
     ax = fig.add_subplot(111)
     ultimele = df.tail(Y)
-    # X % 6 == 3 -> oranj, verde si marker plus '+'
-    ax.plot(ultimele.index, ultimele["Durata"], color="orange", marker="+", markersize=10, label="Durata")
-    ax.plot(ultimele.index, ultimele["Puls"], color="green", marker="+", markersize=10, label="Puls")
+    # X % 6 == 4 -> oranj, albastru si marker punct '.'
+    ax.plot(ultimele.index, ultimele["Durata"], color="orange", marker=".", markersize=10, label="Durata")
+    ax.plot(ultimele.index, ultimele["Puls"], color="blue", marker=".", markersize=10, label="Puls")
     ax.set_title(f"Ultimele {Y} valori (Durata si Puls)")
     ax.set_xlabel("Index")
     ax.set_ylabel("Valoare")

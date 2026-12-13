@@ -6,8 +6,8 @@ from flask import Flask, render_template_string
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 
-# X = 15 (X % 6 = 3 -> oranj, verde, marker +), Y = 7
-X = 15
+# X = 16 (X % 6 = 4 -> oranj, albastru, marker punct '.'), Y = 7
+X = 16
 Y = 7
 
 app = Flask(__name__)
@@ -29,7 +29,7 @@ HTML = """
     <div class="wrap">
         <div class="box">
             <h2>Problema 2 - Grafice data.csv (Popescu Constantin-Denis, 423E, E51)</h2>
-            <p>Parametri: X = {{ x }} (X % 6 = 3), Y = {{ y }}</p>
+            <p>Parametri: X = {{ x }} (X % 6 = 4), Y = {{ y }}</p>
         </div>
         <div class="box">
             <h3>1. Toate valorile (Durata, Puls, MaxPuls, Calorii)</h3>
@@ -40,7 +40,7 @@ HTML = """
             <img src="data:image/png;base64,{{ g2 }}">
         </div>
         <div class="box">
-            <h3>3. Ultimele {{ y }} valori (Durata - oranj, Puls - verde, marker +)</h3>
+            <h3>3. Ultimele {{ y }} valori (Durata - oranj, Puls - albastru, marker .)</h3>
             <img src="data:image/png;base64,{{ g3 }}">
         </div>
     </div>
@@ -78,12 +78,12 @@ def fa_grafice(df):
     ax2.grid(True)
     fig2.tight_layout()
 
-    # 3. ultimele Y valori (pt X%6==3: oranj, verde, marker +)
+    # 3. ultimele Y valori (pt X%6==4: oranj, albastru, marker punct '.')
     fig3 = Figure(figsize=(9, 4.2), dpi=100)
     ax3 = fig3.add_subplot(111)
     ultimele = df.tail(Y)
-    ax3.plot(ultimele.index, ultimele["Durata"], color="orange", marker="+", markersize=10, label="Durata")
-    ax3.plot(ultimele.index, ultimele["Puls"], color="green", marker="+", markersize=10, label="Puls")
+    ax3.plot(ultimele.index, ultimele["Durata"], color="orange", marker=".", markersize=10, label="Durata")
+    ax3.plot(ultimele.index, ultimele["Puls"], color="blue", marker=".", markersize=10, label="Puls")
     ax3.set_title(f"Ultimele {Y} valori (Durata si Puls)")
     ax3.grid(True)
     ax3.legend()

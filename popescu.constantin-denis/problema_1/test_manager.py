@@ -56,13 +56,14 @@ def test_manager_department():
     assert m.position == "Team Lead"
 
 
-def test_manager_display_doar_chei(capsys):
+def test_manager_display_doar_pozitie(capsys):
     m = Manager("Denis", 9500, {"Task_1_1": "In progress"}, "Team Lead", "Embedded")
     m.display_employee()
     out = capsys.readouterr().out
-    assert "Task_1_1" in out
-    assert "In progress" not in out
+    assert "Team Lead" in out
+    assert "Task_1_1" not in out
     assert "9500" not in out
+    assert "Embedded" not in out
 
 
 def test_destructor():
