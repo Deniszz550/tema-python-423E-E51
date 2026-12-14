@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>Grafice data.csv - E51 (Popescu &amp; Livciuc)</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 960px; margin: 20px auto; background: #f8f9fa; }
+    h1 { color: #222; }
+    .card { background: white; padding: 14px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    img { width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <h1>Vizualizare date CSV — Echipa E51 (Popescu &amp; Livciuc)</h1>
+  {% for titlu, img_b64 in imagini %}
+  <div class="card">
+    <h3>{{ titlu }}</h3>
+    <img src="data:image/png;base64,{{ img_b64 }}" alt="{{ titlu }}">
+  </div>
+  {% endfor %}
+</body>
+</html>
